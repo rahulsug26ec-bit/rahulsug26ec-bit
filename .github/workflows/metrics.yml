@@ -27,19 +27,6 @@ jobs:
           config_timezone: Asia/Kolkata
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-      - name: Habits
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/habits.svg
-          base: ""
-          config_timezone: Asia/Kolkata
-          plugin_habits: yes
-          plugin_habits_charts: no
-          plugin_habits_facts: yes
-          plugin_habits_days: 30
-          plugin_habits_trim: yes
       - name: Languages
         uses: lowlighter/metrics@latest
         continue-on-error: true
@@ -53,38 +40,6 @@ jobs:
           plugin_languages_sections: most-used
           plugin_languages_limit: 8
           plugin_languages_threshold: 0%
-      - name: Achievements
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/achievements.svg
-          base: ""
-          config_timezone: Asia/Kolkata
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: X
-          plugin_achievements_limit: 0
-      - name: Lines of code
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/lines.svg
-          base: ""
-          config_timezone: Asia/Kolkata
-          plugin_lines: yes
-          plugin_lines_sections: base, history
-      - name: Calendar
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/calendar.svg
-          base: ""
-          config_timezone: Asia/Kolkata
-          plugin_calendar: yes
-          plugin_calendar_limit: 1
       - name: Featured repository
         uses: lowlighter/metrics@latest
         continue-on-error: true
@@ -95,19 +50,6 @@ jobs:
           config_timezone: Asia/Kolkata
           plugin_repositories: yes
           plugin_repositories_featured: visai-2027-edge-ai-vision
-      - name: Activity feed
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/activity.svg
-          base: ""
-          config_timezone: Asia/Kolkata
-          plugin_activity: yes
-          plugin_activity_limit: 8
-          plugin_activity_days: 30
-          plugin_activity_filter: all
-          plugin_activity_visibility: public
       - name: Issues and PR follow-up
         uses: lowlighter/metrics@latest
         continue-on-error: true
