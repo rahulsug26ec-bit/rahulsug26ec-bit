@@ -30,14 +30,9 @@
 - [ ] Ship the VISAI 2027 ESP32-S3 prototype
 - [ ] Build 3 embedded/IoT projects and document them here
 
-### 🏆 Trophies
-<div align="center">
-<img src="https://github-profile-trophy.vercel.app/?username=rahulsug26ec-bit&theme=tokyonight&no-frame=true&no-bg=true&margin-w=6&column=7" />
-</div>
 
 ### 📊 GitHub stats
 <div align="center">
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=rahulsug26ec-bit&show_icons=true&theme=tokyonight&hide_border=true" />
 <img height="165" src="https://streak-stats.demolab.com?user=rahulsug26ec-bit&theme=tokyonight&hide_border=true" />
 </div>
 
