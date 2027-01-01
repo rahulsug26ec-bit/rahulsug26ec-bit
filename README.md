@@ -213,11 +213,47 @@ void infer_task(void *arg) {              /* pinned to core 1 */
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `08` — ACTIVITY
+## `08` — TELEMETRY
+
+<sub>Live data from GitHub, rebuilt automatically. Numbers are small because I started in Dec 2026; they grow with real work.</sub>
 
 <div align="center">
+
+<a href="https://gitshine.com/stats/rahulsug26ec-bit"><img src="https://gitshine.com/card/rahulsug26ec-bit?theme=night" width="100%" alt="GitHub stats card" /></a>
+
 <img height="165" src="https://streak-stats.demolab.com?user=rahulsug26ec-bit&theme=radical&hide_border=true&background=080B20&ring=00D9FF&fire=7C3AED&currStreakLabel=00D9FF" />
+
+<img src="https://gitshine.com/trophy?username=rahulsug26ec-bit&theme=radical&no-frame=true&no-bg=true&column=-1&margin-w=10" width="100%" alt="Trophies" />
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=rahulsug26ec-bit&bg_color=080B20&color=00D9FF&line=7C3AED&point=FFFFFF&area=true&area_color=00D9FF&hide_border=true&radius=10" width="100%" alt="Activity graph" />
+
 </div>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="metrics/overview.svg" width="100%" alt="Overview" /></td>
+<td width="50%" valign="top"><img src="metrics/isocalendar.svg" width="100%" alt="Isometric calendar" /></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="metrics/habits.svg" width="100%" alt="Coding habits" /></td>
+<td width="50%" valign="top"><img src="metrics/languages.svg" width="100%" alt="Languages" /></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="metrics/lines.svg" width="100%" alt="Lines of code" /></td>
+<td width="50%" valign="top"><img src="metrics/achievements.svg" width="100%" alt="Achievements" /></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="metrics/repositories.svg" width="100%" alt="Featured repository" /></td>
+<td width="50%" valign="top"><img src="metrics/activity.svg" width="100%" alt="Recent activity" /></td>
+</tr>
+</table>
+
+<img src="metrics/followup.svg" width="100%" alt="Issues and pull requests" />
+
+<img src="metrics/calendar.svg" width="100%" alt="Contribution calendar" />
 
 <img src="profile-3d-contrib/profile-night-rainbow.svg" width="100%" />
 
