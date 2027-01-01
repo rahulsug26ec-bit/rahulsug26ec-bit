@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:080B20,40:302b63,100:00D9FF&height=300&section=header&text=Rahul%20Jayanth%20Kumar%20S&fontSize=50&fontColor=FFFFFF&fontAlignY=36&desc=Engineering%20the%20Future&descAlignY=56&descSize=22&animation=twinkling&stroke=00D9FF&strokeWidth=1" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:080B20,50:302b63,100:0E7490&height=300&section=header&text=Rahul%20Jayanth%20Kumar%20S&fontSize=50&fontColor=FFFFFF&fontAlignY=36&desc=Engineering%20the%20Future&descAlignY=56&descSize=22&animation=twinkling" width="100%" />
 
 <a href="#"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=21&duration=3000&pause=900&color=00D9FF&center=true&vCenter=true&width=720&lines=%3E+ECE+%40+Francis+Xavier+Engineering+College;%3E+Exploring+Embedded+Systems+%26+IoT;%3E+Building+Edge+AI+on+ESP32-S3;%3E+Team+Lead+%E2%80%A2+NEXVISION+%E2%80%A2+VISAI+2027;%3E+Learn.+Build.+Test.+Improve." alt="typing" /></a>
 
