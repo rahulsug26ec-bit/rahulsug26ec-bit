@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:080B20,50:302b63,100:0E7490&height=300&section=header&text=Rahul%20Jayanth%20Kumar%20S&fontSize=50&fontColor=FFFFFF&fontAlignY=36&desc=Engineering%20the%20Future&descAlignY=56&descSize=22&animation=twinkling" width="100%" />
-
-<a href="#"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=21&duration=3000&pause=900&color=00D9FF&center=true&vCenter=true&width=720&lines=%3E+ECE+%40+Francis+Xavier+Engineering+College;%3E+Exploring+Embedded+Systems+%26+IoT;%3E+Building+Edge+AI+on+ESP32-S3;%3E+Team+Lead+%E2%80%A2+NEXVISION+%E2%80%A2+VISAI+2027;%3E+Learn.+Build.+Test.+Improve." alt="typing" /></a>
+<img src="assets/header.svg" width="100%" alt="Rahul Jayanth Kumar S — Embedded Systems · IoT · Edge AI" />
 
 <a href="https://www.linkedin.com/in/rahuljayanthkumar/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="https://github.com/rahulsug26ec-bit/visai-2027-edge-ai-vision"><img src="https://img.shields.io/badge/Featured-NEXVISION-7C3AED?style=for-the-badge&logo=espressif&logoColor=white" /></a>
@@ -30,21 +28,40 @@ status      : Year 1 · constantly learning
 
 ## `02` — TECHNOLOGY STACK
 
-<div align="center">
+<table>
+<tr>
+<td width="33%" valign="top">
 
-**Programming**<br/>
-<img src="https://skillicons.dev/icons?i=c,cpp,python&theme=dark" />
+**🟢 Currently using**<br/><sub>what I work with now</sub>
 
-**Hardware & Tools**<br/>
-<img src="https://skillicons.dev/icons?i=arduino,matlab,git,github,vscode,linux&theme=dark" />
+<img src="https://skillicons.dev/icons?i=c,git,github&theme=dark" /><br/>
+<img src="https://img.shields.io/badge/Tinkercad-1477D1?style=flat-square&logo=autodesk&logoColor=white" />
+<img src="https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white" />
 
-<img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=for-the-badge&logo=espressif&logoColor=white" />
-<img src="https://img.shields.io/badge/KiCad-314CB0?style=for-the-badge&logo=kicad&logoColor=white" />
-<img src="https://img.shields.io/badge/LTspice-0B3D91?style=for-the-badge" />
-<img src="https://img.shields.io/badge/TinyML-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" />
-<img src="https://img.shields.io/badge/MQTT-660066?style=for-the-badge&logo=mqtt&logoColor=white" />
+</td>
+<td width="33%" valign="top">
 
-</div>
+**🟡 Currently learning**<br/><sub>actively studying</sub>
+
+<img src="https://skillicons.dev/icons?i=arduino,python,matlab&theme=dark" /><br/>
+<img src="https://img.shields.io/badge/ESP32--S3-E7352C?style=flat-square&logo=espressif&logoColor=white" />
+<img src="https://img.shields.io/badge/KiCad-314CB0?style=flat-square&logo=kicad&logoColor=white" />
+
+</td>
+<td width="33%" valign="top">
+
+**🔵 Exploring next**<br/><sub>on the roadmap</sub>
+
+<img src="https://skillicons.dev/icons?i=cpp,linux,vscode&theme=dark" /><br/>
+<img src="https://img.shields.io/badge/TinyML-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" />
+<img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" />
+<img src="https://img.shields.io/badge/LTspice-0B3D91?style=flat-square" />
+
+</td>
+</tr>
+</table>
+
+<sub>No expertise claimed without evidence. Items move left as projects prove them.</sub>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
@@ -62,9 +79,14 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 - 📷 OV2640 camera → int8 CNN (TFLite Micro / ESP-DL)
 - 🟢🔴 LED + buzzer + OLED verdict
 - 📡 Result over Wi-Fi (MQTT) to a central dashboard
-- 🎯 Target: >95% accuracy, sub-second response
+- 🎯 Target (not yet measured): >95% accuracy, sub-second response
 
-**Status:** 🟡 In progress. Build, test data and results will be added here as they happen.
+| Stage | Status |
+|:--|:--|
+| Problem study & idea | ✅ Done (VISAI 2027 submission) |
+| Hardware & firmware | 🟡 Starting Jan 2027 |
+| Dataset & model | ⏳ Planned |
+| Measured results | ⏳ Will be published only when tested |
 
 <a href="https://github.com/rahulsug26ec-bit/visai-2027-edge-ai-vision"><img src="https://img.shields.io/badge/EXPLORE_PROJECT-00D9FF?style=for-the-badge&logo=github&logoColor=black" /></a>
 
@@ -118,7 +140,7 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 
 *Open to learning, collaboration and embedded / IoT opportunities.*
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&duration=4000&pause=1000&color=A78BFA&center=true&vCenter=true&width=500&lines=Build+%3E+Sign+up" />
+<sub><code>Build &gt; Sign up</code></sub>
 
 </div>
 
