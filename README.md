@@ -130,19 +130,22 @@ int main(void) {
 <tr>
 <td>
 
-### 👁️ NEXVISION — Edge AI Vision Inspection
+### 👁️ NEXVISION — Ultra-Low-Cost Edge AI Vision Inspection System
+<sub>Ultra-Low-Cost Edge AI-Based Vision System for Real-Time Quality Inspection in Automobile Manufacturing Using ESP32-S3</sub>
 **VISAI 2027 · Ashok Leyland PS 01 · Team Lead**
 
-A camera on a ~₹1,000 ESP32-S3 that will classify parts as **PASS** or **DEFECT** in real time. AI inference runs locally on the ESP32-S3, without requiring a PC, GPU or cloud-based inference. An optional Raspberry Pi dashboard receives monitoring data.
+**Status: Design Stage.** A proposed ESP32-S3-based first-line visual screening system for automotive manufacturing checkpoints, giving a **PASS / ALERT** indication for component presence, incorrect orientation and defined visible defects. AI inference is proposed to run locally on the ESP32-S3, without requiring a PC, GPU or cloud-based inference. An optional Raspberry Pi handles central monitoring, logging and defect-trend analysis; it is not required for inference. Intended to supplement existing inspection, not replace certified inspectors.
 
-- 📷 OV2640 camera → int8 CNN (TFLite Micro / ESP-DL)
-- 🟢🔴 LED + buzzer + OLED verdict
+- 📷 OV2640 camera → lightweight quantised CNN (proposed; TFLite Micro / ESP-DL)
+- 🔁 CAPTURE → PROCESS → INFER → DECIDE → INDICATE
+- 🟢 Green LED = PASS · 🔴 red LED + buzzer = ALERT · 🟡 low confidence = manual verification
 - 📡 Result over Wi-Fi (MQTT) to an optional Raspberry Pi monitoring dashboard
-- 🎯 Target (not yet measured): >95% accuracy, sub-second response
+- 🎯 Targets, not measured: >95% accuracy, sub-second response · indicative cost ≈ ₹1,815 – ₹3,020 per unit
 
 | Stage | Status |
 |:--|:--|
 | Problem study & idea | ✅ Done (VISAI 2027 submission) |
+| System architecture & hardware selection | 🔵 Current focus (design stage) |
 | Parts & toolchain | ⏳ Planned (parts list ready, not ordered yet) |
 | Firmware | ⏳ Planned (proposed design only) |
 | Dataset & model | ⏳ Planned |
@@ -184,8 +187,10 @@ void infer_task(void *arg) {              /* pinned to core 1 */
         quantize_u8_to_s8(fb->buf, in, sizeof in);        /* int8 input tensor */
         esp_camera_fb_return(fb);
         float p_defect = model_run(in);                   /* TFLite Micro / ESP-DL */
-        verdict_t v = (p_defect > THRESH) ? DEFECT : PASS;
-        gpio_set_level(LED_RED, v == DEFECT);
+        verdict_t v = (p_defect > THRESH) ? ALERT
+                    : (p_defect > 1.0f - THRESH) ? MANUAL_CHECK   /* unsure: ask a person */
+                    : PASS;
+        gpio_set_level(LED_RED, v == ALERT);
         gpio_set_level(LED_GRN, v == PASS);
         mqtt_publish("line1/verdict", v);                 /* dashboard */
     }
