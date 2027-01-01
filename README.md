@@ -144,12 +144,15 @@ int main(void) {
 
 | Stage | Status |
 |:--|:--|
-| Problem study & idea | ✅ Done (VISAI 2027 submission) |
-| System architecture & hardware selection | 🔵 Current focus (design stage) |
-| Parts & toolchain | ⏳ Planned (parts list ready, not ordered yet) |
-| Firmware | ⏳ Planned (proposed design only) |
-| Dataset & model | ⏳ Planned |
-| Measured results | ⏳ Will be published only when tested |
+| Problem study | ✅ Done |
+| Project proposal (VISAI 2027 abstract) | ✅ Done |
+| System architecture | 📄 Documented (proposed) |
+| Hardware selection | 🔵 In progress: shortlist prepared; final selection and purchasing pending |
+| Firmware | ⏳ Planned |
+| Dataset | ⏳ Planned |
+| AI model | ⏳ Planned |
+| Physical prototype | ⏳ Not completed |
+| Measured performance | ⏳ Pending (published only after real tests) |
 
 <a href="https://github.com/rahulsug26ec-bit/visai-2027-edge-ai-vision"><img src="https://img.shields.io/badge/EXPLORE_PROJECT-00D9FF?style=for-the-badge&logo=github&logoColor=black" /></a>
 
