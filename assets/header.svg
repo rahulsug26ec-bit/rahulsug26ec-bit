@@ -33,8 +33,8 @@
 .b2{animation:b2 16s steps(59,end) infinite}
 @keyframes b3{0%,24.56%{width:0px}30.81%,96%{width:430px}100%{width:0px}}
 .b3{animation:b3 16s steps(50,end) infinite}
-@keyframes b4{0%,31.75%{width:0px}39.25%,96%{width:516px}100%{width:0px}}
-.b4{animation:b4 16s steps(60,end) infinite}
+@keyframes b4{0%,31.75%{width:0px}38.88%,96%{width:490px}100%{width:0px}}
+.b4{animation:b4 16s steps(57,end) infinite}
 </style></defs>
 <g clip-path="url(#card)">
 <rect width="1200" height="400" fill="url(#bg)"/><rect width="1200" height="400" fill="url(#grid)"/>
@@ -60,7 +60,7 @@
 <g font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="14"><svg x="40" y="54" height="20" width="700"><defs><clipPath id="c1"><rect class="b1" x="0" y="0" height="20" style="width:0"/></clipPath></defs><text clip-path="url(#c1)" x="0" y="14" fill="#8FE9FF" style="font-size:14px">[ 0.214] cpu0: Xtensa LX7 @ 240MHz · psram: 8MB OK</text></svg></g>
 <g font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="14"><svg x="40" y="76" height="20" width="700"><defs><clipPath id="c2"><rect class="b2" x="0" y="0" height="20" style="width:0"/></clipPath></defs><text clip-path="url(#c2)" x="0" y="14" fill="#8FE9FF" style="font-size:14px">[ 0.388] i2c0: sda=GPIO4 scl=GPIO5 · sccb: OV2640 probe ...</text></svg></g>
 <g font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="14"><svg x="40" y="98" height="20" width="700"><defs><clipPath id="c3"><rect class="b3" x="0" y="0" height="20" style="width:0"/></clipPath></defs><text clip-path="url(#c3)" x="0" y="14" fill="#A78BFA" style="font-size:14px">[ 0.512] mount /profile  -&gt; ECE · FXEC · 2026-2030</text></svg></g>
-<g font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="14"><svg x="40" y="120" height="20" width="700"><defs><clipPath id="c4"><rect class="b4" x="0" y="0" height="20" style="width:0"/></clipPath></defs><text clip-path="url(#c4)" x="0" y="14" fill="#FBBF24" style="font-size:14px">[ 0.640] module NEXVISION  status=BUILDING  (no results yet)</text></svg></g>
+<g font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace" font-size="14"><svg x="40" y="120" height="20" width="700"><defs><clipPath id="c4"><rect class="b4" x="0" y="0" height="20" style="width:0"/></clipPath></defs><text clip-path="url(#c4)" x="0" y="14" fill="#FBBF24" style="font-size:14px">[ 0.640] module NEXVISION  status=DESIGN  (not built yet)</text></svg></g>
 <g class="fadein">
 <text class="ghostA" x="40" y="226" fill="#FF2D95" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-weight="800" font-size="60">Rahul Jayanth Kumar S</text>
 <text class="ghostB" x="40" y="226" fill="#00D9FF" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-weight="800" font-size="60">Rahul Jayanth Kumar S</text>
