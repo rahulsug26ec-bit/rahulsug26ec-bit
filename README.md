@@ -2,6 +2,8 @@
 
 <img src="assets/header.svg" width="100%" alt="Rahul Jayanth Kumar S — Embedded Systems · IoT · Edge AI" />
 
+<a href="https://github.com/rahulsug26ec-bit"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=00D9FF&center=true&vCenter=true&multiline=false&repeat=true&width=720&height=45&lines=%3E+ECE+%40+Francis+Xavier+Engineering+College;%3E+Embedded+Systems+%C2%B7+IoT+%C2%B7+Edge+AI;%3E+Writing+C+for+microcontrollers;%3E+Building+NEXVISION+on+ESP32-S3;%3E+Build+%3E+Sign+up" alt="Typing SVG" /></a>
+
 <a href="https://www.linkedin.com/in/rahuljayanthkumar/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="https://github.com/rahulsug26ec-bit/visai-2027-edge-ai-vision"><img src="https://img.shields.io/badge/Featured-NEXVISION-7C3AED?style=for-the-badge&logo=espressif&logoColor=white" /></a>
 <a href="https://github.com/rahulsug26ec-bit?tab=repositories"><img src="https://img.shields.io/badge/All-Projects-00D9FF?style=for-the-badge&logo=github&logoColor=black" /></a>
@@ -11,6 +13,8 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
 ## `01` — SYSTEM PROFILE
+
+<img src="assets/terminal.svg" width="100%" alt="Terminal: whoami, stack by status, NEXVISION status" />
 
 ```yaml
 name        : Rahul Jayanth Kumar S  (aka Rocky)
@@ -26,7 +30,62 @@ status      : Year 1 · constantly learning
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `02` — TECHNOLOGY STACK
+## `02` — PROFILE.FIRMWARE
+
+<sub>My profile written the way I write embedded C. Compiles clean with <code>clang -std=c11 -Wall -Wextra</code>.</sub>
+
+```c
+/* rocky.h — engineer descriptor, packed for a 32-bit MCU */
+#include <stdint.h>
+#include <stdbool.h>
+#include <assert.h>
+
+typedef enum { USING = 0u, LEARNING = 1u, NEXT = 2u } skill_state_t;
+
+typedef struct __attribute__((packed)) {
+    const char   *name;
+    skill_state_t state : 2;   /* moves USING only after a real project proves it */
+} skill_t;
+
+typedef enum {
+    ST_LEARN, ST_DESIGN, ST_BUILD, ST_TEST, ST_IMPROVE, ST_COUNT
+} loop_state_t;
+
+typedef struct {
+    const char    *id;
+    uint16_t       year_start, year_end;
+    uint8_t        semester;
+    volatile bool  building;          /* set by hardware, never by hype */
+    const skill_t *stack;
+    uint8_t        stack_len;
+} engineer_t;
+
+static const skill_t STACK[] = {
+    {"C", USING}, {"Git", USING}, {"Tinkercad", USING},
+    {"Arduino", LEARNING}, {"ESP32-S3", LEARNING}, {"MATLAB", LEARNING}, {"KiCad", LEARNING},
+    {"TinyML", NEXT}, {"MQTT", NEXT}, {"Linux", NEXT},
+};
+static_assert(sizeof STACK / sizeof STACK[0] <= UINT8_MAX, "stack overflow (the fun kind)");
+
+static engineer_t rocky = {
+    .id = "Rahul Jayanth Kumar S", .year_start = 2026, .year_end = 2030,
+    .semester = 1, .building = true,
+    .stack = STACK, .stack_len = sizeof STACK / sizeof STACK[0],
+};
+
+/* the only state machine that never halts */
+static inline loop_state_t next(loop_state_t s) { return (loop_state_t)((s + 1u) % ST_COUNT); }
+
+int main(void) {
+    for (loop_state_t s = ST_LEARN;; s = next(s)) {
+        if (s == ST_TEST && !rocky.building) continue;   /* no test, no claim */
+    }
+}
+```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
+
+## `03` — TECHNOLOGY STACK
 
 <table>
 <tr>
@@ -65,7 +124,7 @@ status      : Year 1 · constantly learning
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `03` — FEATURED PROJECT
+## `04` — FEATURED PROJECT
 
 <table>
 <tr>
@@ -84,7 +143,7 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 | Stage | Status |
 |:--|:--|
 | Problem study & idea | ✅ Done (VISAI 2027 submission) |
-| Hardware & firmware | 🟡 Starting Jan 2027 |
+| Hardware & firmware | 🟡 In progress (Jan 2027) |
 | Dataset & model | ⏳ Planned |
 | Measured results | ⏳ Will be published only when tested |
 
@@ -96,7 +155,45 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `04` — 2027 ROADMAP
+## `05` — NEXVISION PIPELINE
+
+<sub>Design sketch of the firmware loop I'm building. Not running yet; results will be added only after real tests.</sub>
+
+```c
+/* nexvision_task.c — FreeRTOS design sketch (ESP32-S3, dual-core LX7) */
+#define FRAME_W 96
+#define FRAME_H 96
+#define THRESH  0.80f                     /* tuned later on real data */
+
+static QueueHandle_t q_frames;            /* core 0: capture  ->  core 1: infer */
+
+void cam_task(void *arg) {                /* pinned to core 0 */
+    for (;;) {
+        camera_fb_t *fb = esp_camera_fb_get();           /* OV2640, grayscale */
+        if (!fb) continue;
+        if (xQueueSend(q_frames, &fb, 0) != pdTRUE) esp_camera_fb_return(fb);
+    }
+}
+
+void infer_task(void *arg) {              /* pinned to core 1 */
+    camera_fb_t *fb;
+    int8_t in[FRAME_W * FRAME_H];
+    for (;;) {
+        xQueueReceive(q_frames, &fb, portMAX_DELAY);
+        quantize_u8_to_s8(fb->buf, in, sizeof in);        /* int8 input tensor */
+        esp_camera_fb_return(fb);
+        float p_defect = model_run(in);                   /* TFLite Micro / ESP-DL */
+        verdict_t v = (p_defect > THRESH) ? DEFECT : PASS;
+        gpio_set_level(LED_RED, v == DEFECT);
+        gpio_set_level(LED_GRN, v == PASS);
+        mqtt_publish("line1/verdict", v);                 /* dashboard */
+    }
+}
+```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
+
+## `06` — 2027 ROADMAP
 
 - [ ] Ship the NEXVISION prototype with real test results (24 Feb 2027)
 - [ ] Finish NPTEL *Problem Solving through Programming in C*
@@ -104,7 +201,7 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `05` — ENGINEERING PRINCIPLES
+## `07` — ENGINEERING PRINCIPLES
 
 | Principle | Approach |
 |:--|:--|
@@ -116,7 +213,7 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `06` — ACTIVITY
+## `08` — ACTIVITY
 
 <div align="center">
 <img height="165" src="https://streak-stats.demolab.com?user=rahulsug26ec-bit&theme=radical&hide_border=true&background=080B20&ring=00D9FF&fire=7C3AED&currStreakLabel=00D9FF" />
@@ -131,7 +228,7 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:7C3AED,100:00D9FF&height=3" width="100%" />
 
-## `07` — CONNECT
+## `09` — CONNECT
 
 <div align="center">
 
