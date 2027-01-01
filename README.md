@@ -21,7 +21,7 @@ name        : Rahul Jayanth Kumar S  (aka Rocky)
 degree      : B.E. Electronics & Communication Engineering  · 2026 – 2030
 college     : Francis Xavier Engineering College, Tirunelveli
 domain      : Embedded Systems | IoT | Edge AI
-now_building: NEXVISION – on-chip vision inspection on ESP32-S3
+now_building: NEXVISION – on-chip vision inspection on ESP32-S3 (design stage)
 philosophy  : Build > Sign up   ·   Learn > Build > Test > Improve
 status      : Year 1 · constantly learning
 ```
@@ -32,7 +32,7 @@ status      : Year 1 · constantly learning
 
 ## `02` — PROFILE.FIRMWARE
 
-<sub>My profile written the way I write embedded C. Compiles clean with <code>clang -std=c11 -Wall -Wextra</code>.</sub>
+<sub>My profile written the way I write embedded C. Verified: compiles with zero warnings using <code>clang 22 -std=c11 -Wall -Wextra -pedantic -Werror</code>.</sub>
 
 ```c
 /* rocky.h — engineer descriptor, packed for a 32-bit MCU */
@@ -55,7 +55,7 @@ typedef struct {
     const char    *id;
     uint16_t       year_start, year_end;
     uint8_t        semester;
-    volatile bool  building;          /* set by hardware, never by hype */
+    volatile bool  hw_started;        /* true only when real hardware work begins */
     const skill_t *stack;
     uint8_t        stack_len;
 } engineer_t;
@@ -69,7 +69,7 @@ static_assert(sizeof STACK / sizeof STACK[0] <= UINT8_MAX, "stack overflow (the 
 
 static engineer_t rocky = {
     .id = "Rahul Jayanth Kumar S", .year_start = 2026, .year_end = 2030,
-    .semester = 1, .building = true,
+    .semester = 1, .hw_started = false,   /* design stage: parts not ordered yet */
     .stack = STACK, .stack_len = sizeof STACK / sizeof STACK[0],
 };
 
@@ -78,7 +78,7 @@ static inline loop_state_t next(loop_state_t s) { return (loop_state_t)((s + 1u)
 
 int main(void) {
     for (loop_state_t s = ST_LEARN;; s = next(s)) {
-        if (s == ST_TEST && !rocky.building) continue;   /* no test, no claim */
+        if (s == ST_TEST && !rocky.hw_started) continue;   /* no test, no claim */
     }
 }
 ```
@@ -133,17 +133,18 @@ int main(void) {
 ### 👁️ NEXVISION — Edge AI Vision Inspection
 **VISAI 2027 · Ashok Leyland PS 01 · Team Lead**
 
-A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT** in real time, fully on-chip. No PC, no GPU, no cloud.
+A camera on a ~₹1,000 ESP32-S3 that will classify parts as **PASS** or **DEFECT** in real time. AI inference runs locally on the ESP32-S3, without requiring a PC, GPU or cloud-based inference. An optional Raspberry Pi dashboard receives monitoring data.
 
 - 📷 OV2640 camera → int8 CNN (TFLite Micro / ESP-DL)
 - 🟢🔴 LED + buzzer + OLED verdict
-- 📡 Result over Wi-Fi (MQTT) to a central dashboard
+- 📡 Result over Wi-Fi (MQTT) to an optional Raspberry Pi monitoring dashboard
 - 🎯 Target (not yet measured): >95% accuracy, sub-second response
 
 | Stage | Status |
 |:--|:--|
 | Problem study & idea | ✅ Done (VISAI 2027 submission) |
-| Hardware & firmware | 🟡 In progress (Jan 2027) |
+| Parts & toolchain | ⏳ Planned (parts list ready, not ordered yet) |
+| Firmware | ⏳ Planned (proposed design only) |
 | Dataset & model | ⏳ Planned |
 | Measured results | ⏳ Will be published only when tested |
 
@@ -157,10 +158,10 @@ A camera on a ~₹1,000 ESP32-S3 that classifies parts as **PASS** or **DEFECT**
 
 ## `05` — NEXVISION PIPELINE
 
-<sub>Design sketch of the firmware loop I'm building. Not running yet; results will be added only after real tests.</sub>
+> ⚠️ **Proposed firmware design — not implemented.** This is the planned structure for NEXVISION. No firmware has been written or run on hardware yet; results will be added only after real tests.
 
 ```c
-/* nexvision_task.c — FreeRTOS design sketch (ESP32-S3, dual-core LX7) */
+/* nexvision_task.c — PROPOSED design, not implemented (ESP32-S3, dual-core LX7) */
 #define FRAME_W 96
 #define FRAME_H 96
 #define THRESH  0.80f                     /* tuned later on real data */
