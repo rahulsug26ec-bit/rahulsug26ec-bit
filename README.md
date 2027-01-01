@@ -235,25 +235,10 @@ void infer_task(void *arg) {              /* pinned to core 1 */
 <td width="50%" valign="top"><img src="metrics/isocalendar.svg" width="100%" alt="Isometric calendar" /></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="metrics/habits.svg" width="100%" alt="Coding habits" /></td>
-<td width="50%" valign="top"><img src="metrics/languages.svg" width="100%" alt="Languages" /></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="metrics/lines.svg" width="100%" alt="Lines of code" /></td>
-<td width="50%" valign="top"><img src="metrics/achievements.svg" width="100%" alt="Achievements" /></td>
-</tr>
-</table>
-
-<table>
-<tr>
 <td width="50%" valign="top"><img src="metrics/repositories.svg" width="100%" alt="Featured repository" /></td>
-<td width="50%" valign="top"><img src="metrics/activity.svg" width="100%" alt="Recent activity" /></td>
+<td width="50%" valign="top"><img src="metrics/languages.svg" width="100%" alt="Languages" /><br/><img src="metrics/followup.svg" width="100%" alt="Issues and pull requests" /></td>
 </tr>
 </table>
-
-<img src="metrics/followup.svg" width="100%" alt="Issues and pull requests" />
-
-<img src="metrics/calendar.svg" width="100%" alt="Contribution calendar" />
 
 <img src="profile-3d-contrib/profile-night-rainbow.svg" width="100%" />
 
